@@ -37,7 +37,7 @@ jobs:
           REPODEST: /root/packages
         run: |
           sed -i "s|^pkgrel=.*|pkgrel=${{ github.run_number }}|" ${{ matrix.package }}/APKBUILD
-          docker run --rm -e ABUILD_PRIVKEY -e PACKAGER_PRIVKEY -e REPODEST -v "$PWD:/custom" -w /custom alpine:3.25.0@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1 sh -ec '
+          docker run --rm -e ABUILD_PRIVKEY -e PACKAGER_PRIVKEY -e REPODEST -v "$PWD:/custom" -w /custom alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc sh -ec '
             apk add -U alpine-sdk
             printenv ABUILD_PRIVKEY > "$PACKAGER_PRIVKEY"
             openssl rsa -in "$PACKAGER_PRIVKEY" -pubout -out "$PACKAGER_PRIVKEY.pub"
@@ -68,7 +68,7 @@ jobs:
           REPODEST: /root/packages
         run: |
           sed -i "s|^pkgrel=.*|pkgrel=${{ github.run_number }}|" ${{ matrix.package }}/APKBUILD
-          docker run --rm -e ABUILD_PRIVKEY -e PACKAGER_PRIVKEY -e REPODEST -v "$PWD:/custom" -w /custom alpine:3.25.0@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1 sh -ec '
+          docker run --rm -e ABUILD_PRIVKEY -e PACKAGER_PRIVKEY -e REPODEST -v "$PWD:/custom" -w /custom alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc sh -ec '
             apk add -U alpine-sdk
             printenv ABUILD_PRIVKEY > "$PACKAGER_PRIVKEY"
             openssl rsa -in "$PACKAGER_PRIVKEY" -pubout -out "$PACKAGER_PRIVKEY.pub"
@@ -101,7 +101,7 @@ jobs:
           ABUILD_PRIVKEY: ${{ secrets.ABUILD_PRIVKEY }}
           PACKAGER_PRIVKEY: /root/zoey2936.rsa
         run: |
-          docker run --rm -e ABUILD_PRIVKEY -e PACKAGER_PRIVKEY -v "$PWD/repo:/repo" -w /repo alpine:3.25.0@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1 sh -ec '
+          docker run --rm -e ABUILD_PRIVKEY -e PACKAGER_PRIVKEY -v "$PWD/repo:/repo" -w /repo alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc sh -ec '
             apk add -U abuild
             printenv ABUILD_PRIVKEY > "$PACKAGER_PRIVKEY"
             cp *.pub /etc/apk/keys/
