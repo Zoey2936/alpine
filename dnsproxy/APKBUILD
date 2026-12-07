@@ -1,7 +1,7 @@
 # Contributor: Zoey <zoey@z0ey.de>
 maintainer="Zoey <zoey@z0ey.de>"
 pkgname=dnsproxy
-pkgver=0.86.0
+pkgver=0.87.1
 pkgrel=1
 pkgdesc="Simple DNS proxy with DoH, DoT, DoQ and DNSCrypt support"
 url="https://github.com/AdguardTeam/dnsproxy"
@@ -50,7 +50,7 @@ package() {
 }
 
 sha512sums="
-83aab5c7b7daf6e1bd800c16b92e7bde428caa39204273f7b502f04220149871889ea298a6fdc2dea87c2da29547603bdf12eccfb2be5eb080377516d11e929b  dnsproxy-0.86.0.tar.gz
+7ab8f86a3c49867132ae3d040cb1863a252a1f1d103a401ed2eb0a8c98a8b694d4a5ac2eee59200e9f6918c8fab734accbaee37aa4bf68b28f5b8726d69f4033  dnsproxy-0.87.1.tar.gz
 99702953596202eb1506769627104f5636c639952981a773882f1c3777ea97ec438818f2ba969325b70dbeb45829741ad0919887ccf66686a3407a4e55bdd711  dnsproxy.initd
 01df17b72508fe1cfcab7c7986c5bfdd19037dcbe4141bf78f85e9b2ca192d62512b0b8a6f1b239e2e63cbe8979163e9690600e0c8f51b7bd4628106e6868e9f  dnsproxy.confd
 63e8a3463009c31a351070296740f773530d3d21d34ae31983c4be86a6daa071850263e53e3e4fec0c84fc73707637c8c21e65a35549001f2d1291bbe3b4453f  dnsproxy.logrotate
