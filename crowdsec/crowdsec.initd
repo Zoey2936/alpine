@@ -15,10 +15,14 @@ description_reload="Reload configuration"
 
 depend() {
 	need net
-	after firewall
+	after firewall docker
 }
 
 start_pre() {
+	if service_started docker; then
+		ewaitfile 60 /var/run/docker.sock
+	fi
+
 	if [ -n "$logdir" ]; then
 		checkpath -d "$logdir"
 	fi
