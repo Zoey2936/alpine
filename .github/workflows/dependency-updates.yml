@@ -25,6 +25,8 @@ jobs:
         include:
           - name: adguardhome
             repo: AdguardTeam/AdGuardHome
+          - name: crowdsec
+            repo: crowdsecurity/crowdsec
           - name: dnsproxy
             repo: AdguardTeam/dnsproxy
     steps:
