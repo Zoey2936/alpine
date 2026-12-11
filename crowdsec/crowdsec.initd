@@ -1,18 +1,43 @@
 #!/sbin/openrc-run
 
-command=/usr/bin/crowdsec
-command_args="-c /etc/crowdsec/config.yaml"
-pidfile="/run/${RC_SVCNAME}.pid"
+# fallback for /etc/conf.d/crowdsec
+: ${cfgfile:="/etc/crowdsec/config.yaml"}
+: ${extra_args=""}
+
+name=crowdsec
+description="behavior detection engine, coupled with a global IP reputation network"
+command="/usr/bin/crowdsec"
+command_args="-c $cfgfile $extra_args"
 command_background=true
+pidfile="/run/crowdsec.pid"
 extra_started_commands="reload"
 description_reload="Reload configuration"
 
 depend() {
+	need net
 	after firewall
+}
+
+start_pre() {
+	if [ -n "$logdir" ]; then
+		checkpath -d "$logdir"
+	fi
+
+	if [ -n "$output_log" ]; then
+		checkpath -f "$output_log"
+	fi
+
+	if [ -n "$error_log" ]; then
+		checkpath -f "$error_log"
+	fi
 }
 
 reload() {
 	ebegin "Reloading $RC_SVCNAME"
-	start-stop-daemon --signal HUP --pidfile "$pidfile"
+	if [ "$supervisor" = "supervise-daemon" ]; then
+		supervise-daemon "$RC_SVCNAME" --signal HUP
+	else
+		start-stop-daemon --signal HUP --pidfile "$pidfile"
+	fi
 	eend $?
 }

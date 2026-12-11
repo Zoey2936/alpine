@@ -1,0 +1,10 @@
+# configuration for /etc/init.d/crowdsec
+
+supervisor=supervise-daemon
+
+cfgfile="/etc/crowdsec/config.yaml"
+#extra_args="-debug"
+
+#logdir="/var/log/crowdsec"
+#output_log="$logdir/output.log"
+#error_log="$logdir/error.log"
