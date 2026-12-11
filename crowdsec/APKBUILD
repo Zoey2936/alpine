@@ -25,7 +25,7 @@ source="$pkgname-$pkgver-2.tar.gz::https://github.com/crowdsecurity/crowdsec/arc
 	"
 
 build() {
-	make \
+	CGO_LDFLAGS="-lstdc++" make \
 		BUILD_VERSION=v$pkgver \
 		BUILD_TAG="aports"
 }
