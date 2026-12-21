@@ -2,7 +2,7 @@
 # Contributor: tetsumaki <yd-alpine@tetsumaki.net>
 maintainer="Zoey <zoey@z0ey.de>"
 pkgname=adguardhome
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="Network-wide ads & trackers blocking DNS server"
 url="https://github.com/AdguardTeam/Adguardhome"
@@ -59,8 +59,8 @@ package() {
 }
 
 sha512sums="
-2270582312e3403183e9d62978b3351975524d8b60bd47d672842669e24d19c577d9c3687f59e0bb38c56fb9d271b46f0bcd992ba0635c33ad13ccb5eaa86b80  adguardhome-1.0.2.tar.gz
-6d6d539e7db543cf2a4061c67d1bfef32702005792cf11949b5536cbc63c34147fa3ce0a2a2cc371f90ad651e03c4ab61baed53ccfc09459c12cfd7e5798d1d7  adguardhome-frontend-1.0.2.tar.gz
+2fa7566b0b9146ae9fdf35768d6a039e37600cfff15502b457445c80c832155a1884cad2d2c664f75e17187fe771043faf85ca5ce887c1be97b1d6f34edfa3bb  adguardhome-1.0.3.tar.gz
+60bc66d649476f229d93851c70e0d72f45be65d07ba0b8d185afc641ef4261b99f68b6ee8d38d6885c5b3c89debd45a513d56399f3be1b54102ca710681a0597  adguardhome-frontend-1.0.3.tar.gz
 b17e8584c9aeb211abec8a1960cb4ad702f1c1c53f15b336a6f93dd4a2fc8439c2e9bace44be7a0c3f3b6db6bbb346399130367f29a145bb6c70bc577db1284c  adguardhome.initd
 734bda5a9cca67062ca85c2b7f278e6fa6698a3a7ccddfb1194b4784d70183c368fcf37e5f847ddc4cb52bba3414f62b0d7fc0ccb61c2fe82729509063f72d49  adguardhome.confd
 d0f6b8f409ca8ef574f30f2b2f9d0224124685d6e831b612ae5562c56d4da0249e379d6db29819f4fe2cd5c5d5f4b3bed2a16f55069a4d0d44dd7c29c4e4daa0  adguardhome.logrotate
